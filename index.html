@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive, browser-based mockup generator and color previewer for Gildan 2000 & 5000 t-shirts. Upload designs, sample palette colors, and export high-quality composites.">
+    <title>Gildan T-Shirt Mockup Generator & Color Previewer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.85 10a2 2 0 0 0 2 1.81h13.74a2 2 0 0 0 2-1.81l.85-10a2 2 0 0 0-1.34-2.23z"/>
+                        <path d="M12 2v20"/>
+                        <path d="M12 12h9"/>
+                    </svg>
+                    <h1>Mockup Studio</h1>
+                </div>
+                <p class="subtitle">Gildan 2000 / 5000 Previewer</p>
+            </header>
+
+            <div class="control-sections">
+                <!-- Color Info Card -->
+                <section class="control-section active-color-section">
+                    <h2 class="section-title">Selected T-Shirt Color</h2>
+                    <div class="color-card" id="colorCard">
+                        <div class="color-preview-large" id="selectedColorPreview"></div>
+                        <div class="color-details">
+                            <span class="color-name" id="colorName">Pitch Black</span>
+                            <span class="color-hex" id="colorHex">#25282a</span>
+                            <span class="color-rgb" id="colorRgb">rgb(37, 40, 42)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual Color Input -->
+                    <div class="color-picker-manual">
+                        <label for="colorPickerInput">Custom Color:</label>
+                        <div class="picker-wrapper">
+                            <input type="color" id="colorPickerInput" value="#25282a">
+                            <span class="picker-hex-label">#25282a</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Design Overlay Settings -->
+                <section class="control-section">
+                    <h2 class="section-title">Design Placement</h2>
+                    
+                    <!-- Scaling -->
+                    <div class="control-group">
+                        <div class="slider-header">
+                            <label for="designScale">Design Scale</label>
+                            <span class="slider-value" id="scaleValue">45%</span>
+                        </div>
+                        <input type="range" id="designScale" min="15" max="85" value="45" class="custom-slider">
+                    </div>
+
+                    <!-- Vertical Offset -->
+                    <div class="control-group">
+                        <div class="slider-header">
+                            <label for="designYOffset">Vertical Position</label>
+                            <span class="slider-value" id="yOffsetValue">38%</span>
+                        </div>
+                        <input type="range" id="designYOffset" min="10" max="80" value="38" class="custom-slider">
+                    </div>
+
+                    <!-- Horizontal Offset -->
+                    <div class="control-group">
+                        <div class="slider-header">
+                            <label for="designXOffset">Horizontal Position</label>
+                            <span class="slider-value" id="xOffsetValue">0%</span>
+                        </div>
+                        <input type="range" id="designXOffset" min="-30" max="30" value="0" class="custom-slider">
+                    </div>
+
+                    <!-- Ink Color -->
+                    <div class="control-group">
+                        <label for="inkColorSelector">Ink Color</label>
+                        <div class="ink-selector-container">
+                            <select id="inkColorSelector" class="custom-select">
+                                <option value="original">Original SVG Colors</option>
+                                <option value="#ffffff" selected>Solid White Ink</option>
+                                <option value="#000000">Solid Black Ink</option>
+                                <option value="#f8a5c2">Pastel Pink</option>
+                                <option value="#f8d153">Golden Yellow</option>
+                                <option value="custom">Custom Color...</option>
+                            </select>
+                            <input type="color" id="customInkColorPicker" value="#ffffff" class="hidden-color-picker">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Shading Tweaks -->
+                <section class="control-section">
+                    <h2 class="section-title">Mockup Shading</h2>
+                    <div class="control-group">
+                        <div class="slider-header">
+                            <label for="fabricTexture">Fabric Shadow Intensity</label>
+                            <span class="slider-value" id="textureValue">70%</span>
+                        </div>
+                        <input type="range" id="fabricTexture" min="20" max="150" value="70" class="custom-slider">
+                    </div>
+                </section>
+            </div>
+            
+            <footer class="sidebar-footer">
+                <button class="btn btn-primary" id="downloadBtn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export Mockup PNG
+                </button>
+            </footer>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Mockup Preview Panel -->
+            <div class="preview-panel">
+                <div class="canvas-container">
+                    <canvas id="mockupCanvas" width="800" height="800"></canvas>
+                    <div class="canvas-loading" id="canvasLoading">
+                        <div class="spinner"></div>
+                        <span>Processing mockup fabric texture...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Palette Panel -->
+            <div class="palette-panel">
+                <div class="tabs-header">
+                    <button class="tab-btn active" id="tabGildan5000">Gildan 5000 (Heavy Cotton)</button>
+                    <button class="tab-btn" id="tabGildan2000">Gildan 2000 (Ultra Cotton)</button>
+                </div>
+                <div class="tab-content">
+                    <p class="tab-instruction">💡 Click anywhere on the color chart below to pick a shirt color directly!</p>
+                    
+                    <div class="palette-canvas-container">
+                        <canvas id="paletteCanvas"></canvas>
+                        <!-- Magnifier element for precision color picking -->
+                        <div id="magnifier" class="magnifier"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Core App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
